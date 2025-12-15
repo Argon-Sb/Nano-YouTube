@@ -1,0 +1,474 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Default Light Mode */
+  --bg-color: #ffffff;
+  --glass-bg: #f5f5f7;
+  --glass-border: #e0e0e0;
+  --glass-shadow: none;
+  /* Flat for cleaner look */
+  --text-color: #1a1a2e;
+  --text-secondary: #5e6c84;
+  --accent-color: #ff0000;
+  --input-bg: #f0f0f0;
+  --hover-bg: #e5e5e5;
+  --backdrop-blur: none;
+  --card-radius: 12px;
+}
+
+[data-theme='dark'] {
+  /* Solid Black Mode as requested */
+  --bg-color: #000000;
+  --glass-bg: #111111;
+  /* Slightly lighter for cards */
+  --glass-border: #333333;
+  --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --text-color: #ffffff;
+  --text-secondary: #a0a0a0;
+  --accent-color: #ff0055;
+  --input-bg: #222222;
+  --hover-bg: #333333;
+  --backdrop-blur: none;
+  /* Removed blur for solid performance/look */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg-color);
+  /* Ensure global background matches theme */
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  overflow: hidden;
+  /* Prevent global scroll */
+  color: var(--text-color);
+  transition: background-color 0.3s ease;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* Header - Robust Layout */
+.header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  background-color: var(--bg-color);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  flex-shrink: 0;
+  gap: 20px;
+  /* Essential gap to prevent touching */
+}
+
+
+.logo {
+  flex: 0 0 250px;
+  /* Symmetry with header-actions */
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Search Bar - Professional & Centered */
+.search-bar {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 45px 12px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--text-color);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.search-bar input:focus {
+  border-color: var(--text-secondary);
+  background: var(--bg-color);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.search-bar button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.search-bar button:hover {
+  color: var(--text-color);
+}
+
+/* Header Actions - Fixed Right Alignment */
+.header-actions {
+  flex: 0 0 250px;
+  /* Fixed width to match logo for centering */
+  display: flex;
+  align-items: center;
+  /* Critical for "leveling" icons */
+  justify-content: flex-end;
+  /* Align items to the right */
+  gap: 20px;
+  height: 100%;
+}
+
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  /* Center icon inside button */
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  background: var(--hover-bg);
+}
+
+.login-btn {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 24px;
+  /* Fully rounded pill shape */
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Space between G icon and text */
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  /* Vertically center avatar and logout */
+  gap: 15px;
+}
+
+.user-avatar {
+  width: 40px;
+  /* Explicit size */
+  height: 40px;
+  border-radius: 50%;
+  /* Perfect circle */
+  border: 2px solid var(--glass-border);
+  object-fit: cover;
+  /* Prevent distraction if image isn't square */
+  display: block;
+  /* Remove inline spacing issues */
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  border-color: var(--text-color);
+  color: var(--text-color);
+}
+
+/* Main Layout - 70/30 Split */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 80px);
+  /* Exact height minus header */
+}
+
+.video-section {
+  flex: 0 0 70%;
+  /* Strict 70% width */
+  max-width: 70%;
+  padding: 40px;
+  overflow-y: auto;
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  /* Flex to center content */
+  flex-direction: column;
+  position: relative;
+}
+
+/* Center the empty state content in video section */
+.video-section>.search-results {
+  width: 100%;
+  flex: 1;
+  /* Allow it to fill the height */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empty State Styling - Professional Typography */
+.empty-state {
+  display: flex;
+  /* Flexbox for centering */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 20px;
+}
+
+.empty-state p {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 600px;
+}
+
+.sidebar {
+  flex: 0 0 30%;
+  /* Strict 30% width */
+  max-width: 30%;
+  min-width: 320px;
+  /* Preservation for small screens, but 30% on desktop */
+  padding: 40px;
+  background-color: var(--bg-color);
+  overflow-y: auto;
+  border-left: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure sidebar content (like 'Sign in to save...') is also centered properly if empty */
+.sidebar>div[style*="text-align: center"] {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Video Player */
+.video-wrapper {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: black;
+  margin-bottom: 20px;
+}
+
+.video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 20px;
+}
+
+.video-info h3 {
+  font-size: 1.4rem;
+  margin: 0;
+  font-weight: 600;
+  flex: 1;
+  padding-right: 20px;
+}
+
+.add-playlist-btn {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-color);
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.add-playlist-btn:hover {
+  background: var(--hover-bg);
+}
+
+/* Results Grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.result-item {
+  cursor: pointer;
+  background: transparent;
+}
+
+.result-item img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.result-info h3 {
+  font-size: 1rem;
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+  color: var(--text-color);
+}
+
+.result-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Sidebar Lists */
+.list-section {
+  margin-bottom: 30px;
+}
+
+.list-section h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--text-color);
+}
+
+.list-section p {
+  color: var(--text-secondary);
+  /* Explicitly set color for empty states */
+  font-size: 0.9rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.video-list-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.video-list-item:hover {
+  background: var(--hover-bg);
+}
+
+.video-list-item img {
+  width: 140px;
+  height: 80px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.video-list-item .video-title {
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.3;
+  color: var(--text-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .video-section {
+    flex: none;
+    width: 100%;
+    border-right: none;
+    padding: 10px;
+  }
+
+  .sidebar {
+    flex: none;
+    width: 100%;
+    border-top: 1px solid var(--glass-border);
+    padding: 10px;
+  }
+
+  .header {
+    padding: 0 10px;
+  }
+}
